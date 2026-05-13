@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leeston Coffee Company | Leeston, Canterbury</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary:       #1a0e06;
+      --primary-mid:   #2b1a0d;
+      --accent:        #c87c3a;
+      --accent-light:  #d98f50;
+      --cream:         #f9f5f0;
+      --warm-white:    #fdfaf7;
+      --text-dark:     #1a0e06;
+      --text-mid:      #4a3728;
+      --text-light:    #8a7165;
+      --border:        rgba(200,124,58,0.14);
+      --card:          #ffffff;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+
+    body {
+      font-family:'Inter', sans-serif;
+      background:var(--cream);
+      color:var(--text-dark);
+      overflow-x:hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position:fixed;
+      top:0; left:0; right:0;
+      width:100%;
+      z-index:1000;
+      transition:background 0.35s ease, box-shadow 0.35s ease;
+    }
+    nav.scrolled {
+      background:rgba(26,14,6,0.93);
+      backdrop-filter:blur(14px);
+      -webkit-backdrop-filter:blur(14px);
+      box-shadow:0 2px 24px rgba(0,0,0,0.35);
+    }
+    .nav-inner {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:1rem 1rem;
+    }
+    .nav-logo {
+      font-family:'Syne',sans-serif;
+      font-size:1.15rem;
+      font-weight:700;
+      color:#fff;
+      text-decoration:none;
+      letter-spacing:0.01em;
+    }
+    .nav-logo span { color:var(--accent); }
+    .nav-cta {
+      background:var(--accent);
+      color:#fff;
+      padding:0.55rem 1.35rem;
+      border-radius:50px;
+      font-size:0.85rem;
+      font-weight:600;
+      text-decoration:none;
+      transition:all 0.25s ease;
+    }
+    .nav-cta:hover {
+      background:var(--accent-light);
+      transform:translateY(-1px);
+      box-shadow:0 5px 18px rgba(200,124,58,0.45);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position:relative;
+      height:100vh;
+      min-height:620px;
+      display:flex;
+      align-items:center;
+      overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute;
+      inset:0;
+      background:url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      transform:scale(1.06);
+      transition:transform 7s ease;
+    }
+    .hero-bg.loaded { transform:scale(1); }
+    .hero-overlay {
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(26,14,6,0.80) 0%, rgba(26,14,6,0.42) 100%);
+    }
+    .hero-content {
+      position:relative;
+      z-index:2;
+      padding:0 6%;
+      max-width:780px;
+    }
+    .hero-tag {
+      display:inline-block;
+      font-size:0.72rem;
+      font-weight:600;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+      color:var(--accent);
+      margin-bottom:1.2rem;
+      opacity:0;
+      animation:fadeUp 0.8s ease 0.2s forwards;
+    }
+    .hero h1 {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(2.8rem,6vw,5rem);
+      font-weight:800;
+      color:#fff;
+      line-height:1.07;
+      margin-bottom:1.2rem;
+      opacity:0;
+      animation:fadeUp 0.8s ease 0.4s forwards;
+    }
+    .hero h1 em { font-style:normal; color:var(--accent); }
+    .hero-sub {
+      font-size:1.08rem;
+      color:rgba(255,255,255,0.80);
+      line-height:1.75;
+      max-width:520px;
+      margin-bottom:2.2rem;
+      font-weight:300;
+      opacity:0;
+      animation:fadeUp 0.8s ease 0.6s forwards;
+    }
+    .hero-actions {
+      display:flex;
+      gap:1rem;
+      flex-wrap:wrap;
+      opacity:0;
+      animation:fadeUp 0.8s ease 0.8s forwards;
+    }
+    .btn-primary {
+      background:var(--accent);
+      color:#fff;
+      padding:0.9rem 2rem;
+      border-radius:50px;
+      font-weight:600;
+      font-size:0.95rem;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:0.45rem;
+      transition:all 0.25s ease;
+      font-family:'Inter',sans-serif;
+    }
+    .btn-primary:hover {
+      background:var(--accent-light);
+      transform:translateY(-2px);
+      box-shadow:0 10px 28px rgba(200,124,58,0.45);
+    }
+    .btn-ghost {
+      background:transparent;
+      color:#fff;
+      padding:0.9rem 2rem;
+      border-radius:50px;
+      font-weight:500;
+      font-size:0.95rem;
+      text-decoration:none;
+      border:1.5px solid rgba(255,255,255,0.48);
+      transition:all 0.25s ease;
+      font-family:'Inter',sans-serif;
+    }
+    .btn-ghost:hover {
+      border-color:#fff;
+      background:rgba(255,255,255,0.08);
+    }
+    .hero-scroll {
+      position:absolute;
+      bottom:2rem;
+      left:50%;
+      transform:translateX(-50%);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:0.4rem;
+      color:rgba(255,255,255,0.55);
+      font-size:0.7rem;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      animation:scrollBounce 2.2s ease infinite;
+    }
+    .hero-scroll svg {
+      width:18px; height:18px; opacity:0.55;
+    }
+
+    /* ── ABOUT STRIP ── */
+    .about {
+      background:var(--primary);
+      padding:5rem 6%;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:5rem;
+      align-items:center;
+    }
+    .about-text .label {
+      font-size:0.72rem;
+      font-weight:600;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+      color:var(--accent);
+      display:block;
+      margin-bottom:0.8rem;
+    }
+    .about-text h2 {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(1.9rem,3.5vw,2.7rem);
+      font-weight:700;
+      color:#fff;
+      line-height:1.18;
+      margin-bottom:1.2rem;
+    }
+    .about-text p {
+      color:rgba(255,255,255,0.68);
+      line-height:1.82;
+      font-size:0.96rem;
+      margin-bottom:1rem;
+    }
+    .about-img {
+      border-radius:18px;
+      overflow:hidden;
+      height:380px;
+      position:relative;
+    }
+    .about-img img {
+      width:100%; height:100%;
+      object-fit:cover;
+      transition:transform 0.6s ease;
+    }
+    .about-img:hover img { transform:scale(1.04); }
+    .about-img::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      border:2px solid rgba(200,124,58,0.25);
+      border-radius:18px;
+      z-index:1;
+      pointer-events:none;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      padding:6.5rem 6%;
+      background:var(--cream);
+    }
+    .section-head {
+      margin-bottom:3.5rem;
+    }
+    .section-head .label {
+      font-size:0.72rem;
+      font-weight:600;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+      color:var(--accent);
+      display:block;
+      margin-bottom:0.7rem;
+    }
+    .section-head h2 {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(2rem,4vw,3rem);
+      font-weight:700;
+      color:var(--text-dark);
+      line-height:1.15;
+    }
+    .section-head p {
+      color:var(--text-light);
+      line-height:1.8;
+      margin-top:0.75rem;
+      max-width:560px;
+      font-size:0.97rem;
+    }
+    .services-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.4rem;
+    }
+    .svc-card {
+      background:var(--card);
+      border-radius:16px;
+      padding:2rem 1.8rem;
+      border:1px solid var(--border);
+      box-shadow:0 2px 18px rgba(26,14,6,0.06);
+      transition:all 0.32s ease;
+    }
+    .svc-card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 14px 42px rgba(26,14,6,0.13);
+      border-color:rgba(200,124,58,0.28);
+    }
+    .svc-icon {
+      width:52px; height:52px;
+      background:rgba(200,124,58,0.1);
+      border-radius:13px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.5rem;
+      margin-bottom:1.25rem;
+    }
+    .svc-card h3 {
+      font-family:'Syne',sans-serif;
+      font-size:1.1rem;
+      font-weight:700;
+      color:var(--text-dark);
+      margin-bottom:0.55rem;
+    }
+    .svc-card p {
+      color:var(--text-light);
+      font-size:0.9rem;
+      line-height:1.72;
+    }
+
+    /* ── GALLERY ── */
+    .gallery {
+      background:var(--primary-mid);
+      padding:6rem 6% 7rem;
+      clip-path:polygon(0 3.5%, 100% 0, 100% 96.5%, 0 100%);
+      margin:-1px 0;
+    }
+    .gallery .section-head h2 { color:#fff; }
+    .gallery .section-head p { color:rgba(255,255,255,0.58); }
+    .gallery-grid {
+      display:grid;
+      grid-template-columns:1.3fr 1fr 1fr;
+      grid-template-rows:240px 240px;
+      gap:1rem;
+    }
+    .g-item {
+      border-radius:14px;
+      overflow:hidden;
+      position:relative;
+    }
+    .g-item:first-child { grid-row:span 2; }
+    .g-item img {
+      width:100%; height:100%;
+      object-fit:cover;
+      transition:transform 0.55s ease;
+      display:block;
+    }
+    .g-item:hover img { transform:scale(1.07); }
+    .g-item::after {
+      content:'';
+      position:absolute;
+      inset:0;
+      background:linear-gradient(to top, rgba(26,14,6,0.5) 0%, transparent 55%);
+      opacity:0;
+      transition:opacity 0.3s ease;
+    }
+    .g-item:hover::after { opacity:1; }
+
+    /* ── REVIEWS ── */
+    .reviews {
+      padding:6.5rem 6%;
+      background:var(--warm-white);
+    }
+    .reviews-hero {
+      display:flex;
+      align-items:center;
+      gap:1.5rem;
+      margin-bottom:3.2rem;
+      flex-wrap:wrap;
+    }
+    .reviews-score {
+      font-family:'Syne',sans-serif;
+      font-size:4.5rem;
+      font-weight:800;
+      color:var(--text-dark);
+      line-height:1;
+    }
+    .reviews-meta { display:flex; flex-direction:column; gap:0.3rem; }
+    .stars { color:#f5a623; font-size:1.25rem; letter-spacing:2px; }
+    .reviews-meta p { color:var(--text-light); font-size:0.85rem; }
+    .reviews-grid {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:1.4rem;
+    }
+    .rv-card {
+      background:var(--card);
+      border-radius:16px;
+      padding:1.8rem;
+      border:1px solid var(--border);
+      box-shadow:0 2px 16px rgba(26,14,6,0.06);
+      transition:all 0.3s ease;
+    }
+    .rv-card:hover {
+      transform:translateY(-4px);
+      box-shadow:0 12px 32px rgba(26,14,6,0.11);
+    }
+    .rv-card .stars { font-size:0.95rem; margin-bottom:0.85rem; }
+    .rv-text {
+      color:var(--text-mid);
+      font-size:0.92rem;
+      line-height:1.78;
+      font-style:italic;
+      margin-bottom:1.3rem;
+    }
+    .rv-author {
+      display:flex;
+      align-items:center;
+      gap:0.85rem;
+    }
+    .rv-avatar {
+      width:40px; height:40px;
+      border-radius:50%;
+      background:var(--accent);
+      color:#fff;
+      font-weight:700;
+      font-size:0.88rem;
+      font-family:'Syne',sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex-shrink:0;
+    }
+    .rv-name { font-size:0.87rem; font-weight:600; color:var(--text-dark); display:block; }
+    .rv-date { font-size:0.78rem; color:var(--text-light); }
+
+    /* ── CONTACT ── */
+    .contact {
+      padding:6.5rem 6%;
+      background:var(--cream);
+      display:grid;
+      grid-template-columns:1fr 1.1fr;
+      gap:5rem;
+      align-items:start;
+    }
+    .contact-info .label {
+      font-size:0.72rem;
+      font-weight:600;
+      letter-spacing:0.2em;
+      text-transform:uppercase;
+      color:var(--accent);
+      display:block;
+      margin-bottom:0.7rem;
+    }
+    .contact-info h2 {
+      font-family:'Syne',sans-serif;
+      font-size:clamp(2rem,3.5vw,2.8rem);
+      font-weight:700;
+      color:var(--text-dark);
+      line-height:1.15;
+      margin-bottom:1.1rem;
+    }
+    .contact-info > p {
+      color:var(--text-light);
+      line-height:1.82;
+      font-size:0.97rem;
+      margin-bottom:2rem;
+    }
+    .contact-details { display:flex; flex-direction:column; gap:1.1rem; }
+    .c-item {
+      display:flex;
+      align-items:center;
+      gap:1rem;
+      color:var(--text-mid);
+      font-size:0.93rem;
+    }
+    .c-icon {
+      width:42px; height:42px;
+      background:rgba(200,124,58,0.1);
+      border-radius:11px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:1.1rem;
+      flex-shrink:0;
+    }
+    .c-item a { color:inherit; text-decoration:none; }
+    .c-item a:hover { color:var(--accent); }
+
+    /* ── FORM ── */
+    .form-wrap {
+      background:var(--card);
+      border-radius:20px;
+      padding:2.6rem;
+      border:1px solid var(--border);
+      box-shadow:0 6px 36px rgba(26,14,6,0.09);
+    }
+    .form-wrap h3 {
+      font-family:'Syne',sans-serif;
+      font-size:1.3rem;
+      font-weight:700;
+      color:var(--text-dark);
+      margin-bottom:1.8rem;
+    }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+    form input,
+    form select,
+    form textarea {
+      width:100%;
+      padding:0.88rem 1.05rem;
+      border:1.5px solid #e6dfd8;
+      border-radius:10px;
+      font-family:'Inter',sans-serif;
+      font-size:0.9rem;
+      color:var(--text-dark);
+      background:var(--cream);
+      transition:border-color 0.2s, background 0.2s;
+      margin-bottom:1rem;
+      outline:none;
+      appearance:none;
+    }
+    form input:focus,
+    form select:focus,
+    form textarea:focus {
+      border-color:var(--accent);
+      background:#fff;
+    }
+    form textarea { min-height:128px; resize:vertical; }
+    form button[type="submit"] {
+      width:100%;
+      padding:1rem;
+      background:var(--accent);
+      color:#fff;
+      border:none;
+      border-radius:50px;
+      font-family:'Inter',sans-serif;
+      font-size:0.96rem;
+      font-weight:600;
+      cursor:pointer;
+      transition:all 0.25s ease;
+      letter-spacing:0.01em;
+    }
+    form button[type="submit"]:hover {
+      background:var(--accent-light);
+      transform:translateY(-2px);
+      box-shadow:0 8px 26px rgba(200,124,58,0.42);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background:var(--primary);
+      padding:3.5rem 6% 2rem;
+    }
+    .footer-top {
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      flex-wrap:wrap;
+      gap:2rem;
+      padding-bottom:2rem;
+      border-bottom:1px solid rgba(255,255,255,0.07);
+      margin-bottom:1.5rem;
+    }
+    .f-logo {
+      font-family:'Syne',sans-serif;
+      font-size:1.25rem;
+      font-weight:800;
+      color:#fff;
+    }
+    .f-logo span { color:var(--accent); }
+    .f-tagline {
+      color:rgba(255,255,255,0.42);
+      font-size:0.84rem;
+      margin-top:0.4rem;
+    }
+    .f-links {
+      display:flex;
+      gap:1.6rem;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .f-links a {
+      color:rgba(255,255,255,0.55);
+      text-decoration:none;
+      font-size:0.88rem;
+      transition:color 0.2s;
+    }
+    .f-links a:hover { color:var(--accent); }
+    .footer-bot {
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:0.8rem;
+    }
+    .footer-bot p { color:rgba(255,255,255,0.3); font-size:0.79rem; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(26px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes scrollBounce {
+      0%,100% { transform:translateX(-50%) translateY(0); }
+      50%     { transform:translateX(-50%) translateY(7px); }
+    }
+    .reveal {
+      opacity:0;
+      transform:translateY(32px);
+      transition:opacity 0.72s ease, transform 0.72s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .d1 { transition-delay:0.10s; }
+    .d2 { transition-delay:0.20s; }
+    .d3 { transition-delay:0.30s; }
+    .d4 { transition-delay:0.40s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:960px) {
+      .about { grid-template-columns:1fr; gap:3rem; }
+      .services-grid { grid-template-columns:1fr 1fr; }
+      .reviews-grid { grid-template-columns:1fr 1fr; }
+      .gallery-grid {
+        grid-template-columns:1fr 1fr;
+        grid-template-rows:220px 220px 220px;
+      }
+      .g-item:first-child { grid-row:span 1; grid-column:span 2; }
+      .contact { grid-template-columns:1fr; gap:3.5rem; }
+    }
+    @media (max-width:640px) {
+      .services-grid { grid-template-columns:1fr; }
+      .reviews-grid { grid-template-columns:1fr; }
+      .gallery-grid { grid-template-columns:1fr; grid-template-rows:auto; }
+      .g-item { height:220px; }
+      .g-item:first-child { grid-column:span 1; }
+      .form-row { grid-template-columns:1fr; }
+      .hero-content { padding:0 5%; }
+      .about-img { height:280px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Leeston <span>Coffee Co.</span></a>
+    <a href="#contact" class="nav-cta">Get in Touch</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <span class="hero-tag">☕ Leeston, Canterbury</span>
+    <h1>Great Coffee.<br><em>Real People.</em><br>Every Day.</h1>
+    <p class="hero-sub">Handcrafted espresso, fresh cabinet food, and a warm welcome — Leeston Coffee Company is your local fix in the heart of Canterbury.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Find Us ↓</a>
+      <a href="#services" class="btn-ghost">What We Offer</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <path d="M12 5v14M5 12l7 7 7-7"/>
+    </svg>
+    Scroll
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section class="about">
+  <div class="about-text reveal">
+    <span class="label">About Us</span>
+    <h2>A warm cup and a warm welcome — every single time</h2>
+    <p>Leeston Coffee Company has been part of the local fabric for years — serving espresso the way it should be, with fresh cabinet food to match. Whether you're a farmer grabbing a flat white on the way out to the paddock or a local settling in for a catch-up, you're always welcome here.</p>
+    <p>We keep things simple: good coffee, great food, and friendly service. That's what Leeston deserves.</p>
+  </div>
+  <div class="about-img reveal d2">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Barista crafting espresso at Leeston Coffee Company">
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section class="services" id="services">
+  <div class="section-head reveal">
+    <span class="label">What We Offer</span>
+    <h2>Everything your local café should have</h2>
+    <p>From your morning flat white to a fresh-baked cabinet bite — we've got the full spread, made with care every day.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card reveal d1">
+      <div class="svc-icon">☕</div>
+      <h3>Espresso Drinks</h3>
+      <p>Flat whites, lattes, cappuccinos, long blacks — pulled with quality beans and the right technique every time.</p>
+    </div>
+    <div class="svc-card reveal d2">
+      <div class="svc-icon">🥐</div>
+      <h3>Cabinet Food</h3>
+      <p>Fresh-made daily. Sandwiches, slices, muffins, savouries — real food to go alongside a great coffee.</p>
+    </div>
+    <div class="svc-card reveal d3">
+      <div class="svc-icon">🥡</div>
+      <h3>Takeaway</h3>
+      <p>In a rush? We'll have your order ready fast. Grab and go without compromising on quality.</p>
+    </div>
+    <div class="svc-card reveal d1">
+      <div class="svc-icon">🧊</div>
+      <h3>Cold Drinks</h3>
+      <p>Iced coffees, cold brew, smoothies — perfect for Canterbury's warmer days when you still need that fix.</p>
+    </div>
+    <div class="svc-card reveal d2">
+      <div class="svc-icon">🍵</div>
+      <h3>Tea &amp; Hot Drinks</h3>
+      <p>Not your thing? We've got a great range of teas, hot chocolates, and specialty warm drinks too.</p>
+    </div>
+    <div class="svc-card reveal d3">
+      <div class="svc-icon">🎁</div>
+      <h3>Coffee Beans</h3>
+      <p>Love what we brew? Ask us about taking some beans home — great coffee shouldn't stop when you leave.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── GALLERY ── -->
+<section class="gallery">
+  <div class="section-head reveal" style="margin-bottom:2.8rem;">
+    <span class="label">Our Café</span>
+    <h2>A place worth stopping for</h2>
+    <p>Come for the coffee. Stay for the atmosphere.</p>
+  </div>
+  <div class="gallery-grid">
+    <div class="g-item reveal">
+      <img src="https://images.unsplash.com/photo-1521302200778-33500795e128?auto=format&fit=crop&w=900&q=80" alt="Leeston Coffee Company café interior and seating">
+    </div>
+    <div class="g-item reveal d1">
+      <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Freshly made coffee with latte art">
+    </div>
+    <div class="g-item reveal d2">
+      <img src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=800&q=80" alt="Coffee shop counter and espresso setup">
+    </div>
+    <div class="g-item reveal d1">
+      <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Coffee being brewed at Leeston Coffee Company">
+    </div>
+    <div class="g-item reveal d2">
+      <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Café table setup with coffee and food">
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ── -->
+<section class="reviews" id="reviews">
+  <div class="section-head reveal">
+    <span class="label">Google Reviews</span>
+    <h2>What the locals are saying</h2>
+    <p>We're proud to be Leeston's go-to coffee stop. Don't just take our word for it.</p>
+  </div>
+  <div class="reviews-hero reveal">
+    <div class="reviews-score">4.8</div>
+    <div class="reviews-meta">
+      <div class="stars">★★★★★</div>
+      <p>Based on Google Reviews</p>
+      <p style="font-size:0.77rem;">Leeston Coffee Company · Leeston</p>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rv-card reveal d1">
+      <div class="stars">★★★★★</div>
+      <p class="rv-text">"The best flat white in the area — I've tried everywhere and nothing comes close. The staff are always welcoming and the cabinet food is absolutely on point. My daily stop without question."</p>
+      <div class="rv-author">
+        <div class="rv-avatar">SR</div>
+        <div>
+          <span class="rv-name">Sarah R.</span>
+          <span class="rv-date">Local Guide · 2 weeks ago</span>
+        </div>
+      </div>
+    </div>
+    <div class="rv-card reveal d2">
+      <div class="stars">★★★★★</div>
+      <p class="rv-text">"A real gem in Leeston. Great coffee, fresh food, and a genuinely friendly vibe every time. Love supporting a local business that clearly takes pride in what they do."</p>
+      <div class="rv-author">
+        <div class="rv-avatar">JM</div>
+        <div>
+          <span class="rv-name">James M.</span>
+          <span class="rv-date">Google Review · 1 month ago</span>
+        </div>
+      </div>
+    </div>
+    <div class="rv-card reveal d3">
+      <div class="stars">★★★★★</div>
+      <p class="rv-text">"Every time I'm passing through Canterbury, Leeston Coffee Company is my first stop. Consistently great, lovely people, and those muffins are worth the detour alone."</p>
+      <div class="rv-author">
+        <div class="rv-avatar">TW</div>
+        <div>
+          <span class="rv-name">Tracy W.</span>
+          <span class="rv-date">Google Review · 3 months ago</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ── -->
+<section class="contact" id="contact">
+  <div class="contact-info reveal">
+    <span class="label">Get in Touch</span>
+    <h2>Come say hello to the team</h2>
+    <p>Got a question about what we offer, want to sort catering, or just want to know our hours? Drop us a line — Murray and the team are always happy to help.</p>
+    <div class="contact-details">
+      <div class="c-item">
+        <div class="c-icon">📍</div>
+        <span>Leeston, Canterbury, New Zealand</span>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">📞</div>
+        <a href="tel:033244492">03 324 4492</a>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">✉️</div>
+        <a href="mailto:leestoncafe@xtra.co.nz">leestoncafe@xtra.co.nz</a>
+      </div>
+      <div class="c-item">
+        <div class="c-icon">🕐</div>
+        <span>Mon–Fri: 7:00am – 3:00pm &nbsp;|&nbsp; Sat–Sun: 8:00am – 2:00pm</span>
+      </div>
+    </div>
+  </div>
+  <div class="form-wrap reveal d2">
+    <h3>Send us a message</h3>
+    <form action="https://api.staticforms.xyz/submit" method="post">
+      <input type="hidden" name="apiKey" value="sf_768da8d33927e7f4f241d0a6">
+      <input type="hidden" name="redirectTo" value="https://leeston-coffee-company-demo.vercel.app">
+      <div class="form-row">
+        <input type="text" name="firstName" placeholder="First Name" required>
+        <input type="text" name="lastName" placeholder="Last Name" required>
+      </div>
+      <input type="email" name="email" placeholder="Email Address" required>
+      <input type="text" name="phone" placeholder="Phone Number">
+      <select name="service" required>
+        <option value="" disabled selected>What's your enquiry about?</option>
+        <option value="general">General Enquiry</option>
+        <option value="catering">Catering / Group Order</option>
+        <option value="hours">Opening Hours</option>
+        <option value="feedback">Feedback</option>
+        <option value="other">Something Else</option>
+      </select>
+      <textarea name="message" placeholder="Your message..." required></textarea>
+      <button type="submit">Send Message →</button>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="f-logo">Leeston <span>Coffee Co.</span></div>
+      <p class="f-tagline">Your local café in the heart of Leeston, Canterbury.</p>
+    </div>
+    <div class="f-links">
+      <a href="#services">What We Do</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+      <a href="tel:033244492">03 324 4492</a>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <p>© 2025 Leeston Coffee Company. All rights reserved.</p>
+    <p>Leeston, Canterbury, New Zealand</p>
+  </div>
+</footer>
+
+<script>
+  // Sticky nav on scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Hero Ken-Burns effect
+  setTimeout(() => {
+    document.getElementById('heroBg').classList.add('loaded');
+  }, 300);
+
+  // Scroll reveal via IntersectionObserver
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.13 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
